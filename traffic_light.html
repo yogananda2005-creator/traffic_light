@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Traffic Light System</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+    background: #2b2b2b;
+    font-family: Arial, sans-serif;
+    color: #eee;
+  }
+
+  h1 {
+    margin-bottom: 30px;
+  }
+
+  .traffic-light {
+    background: #1a1a1a;
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6);
+  }
+
+  .light {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #333;
+    opacity: 0.3;
+    transition: opacity 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .red.active {
+    background: #ff3b30;
+    opacity: 1;
+    box-shadow: 0 0 30px #ff3b30;
+  }
+
+  .yellow.active {
+    background: #ffcc00;
+    opacity: 1;
+    box-shadow: 0 0 30px #ffcc00;
+  }
+
+  .green.active {
+    background: #34c759;
+    opacity: 1;
+    box-shadow: 0 0 30px #34c759;
+  }
+
+  .status {
+    margin-top: 20px;
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background: #444;
+    color: white;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #555;
+  }
+</style>
+</head>
+<body>
+
+  <h1>🚦 Traffic Light System</h1>
+
+  <div class="traffic-light">
+    <div class="light red" id="red"></div>
+    <div class="light yellow" id="yellow"></div>
+    <div class="light green" id="green"></div>
+  </div>
+
+  <div class="status" id="status">Status: Stopped</div>
+  <button id="toggleBtn" onclick="toggleLight()">Start</button>
+
+<script>
+  const red = document.getElementById('red');
+  const yellow = document.getElementById('yellow');
+  const green = document.getElementById('green');
+  const status = document.getElementById('status');
+  const toggleBtn = document.getElementById('toggleBtn');
+
+  let running = false;
+  let timeoutId = null;
+
+  const sequence = [
+    { light: red, name: 'RED - Stop', duration: 4000 },
+    { light: green, name: 'GREEN - Go', duration: 4000 },
+    { light: yellow, name: 'YELLOW - Caution', duration: 2000 }
+  ];
+
+  let step = 0;
+
+  function clearLights() {
+    red.classList.remove('active');
+    yellow.classList.remove('active');
+    green.classList.remove('active');
+  }
+
+  function runSequence() {
+    if (!running) return;
+
+    clearLights();
+    const current = sequence[step];
+    current.light.classList.add('active');
+    status.textContent = 'Status: ' + current.name;
+
+    timeoutId = setTimeout(() => {
+      step = (step + 1) % sequence.length;
+      runSequence();
+    }, current.duration);
+  }
+
+  function toggleLight() {
+    running = !running;
+
+    if (running) {
+      toggleBtn.textContent = 'Stop';
+      step = 0;
+      runSequence();
+    } else {
+      toggleBtn.textContent = 'Start';
+      clearTimeout(timeoutId);
+      clearLights();
+      status.textContent = 'Status: Stopped';
+    }
+  }
+</script>
+
+</body>
+</html>
